@@ -1,0 +1,53 @@
+{
+  "boxes": [
+    {
+      "detail": "Collects raw instruction examples from users, with initial filtering for relevance and appropriateness.",
+      "id": "b1",
+      "label": "Crowdsourcing Platform"
+    },
+    {
+      "detail": "Uses pre-trained models to generate additional instruction examples, ensuring coverage of underrepresented areas.",
+      "id": "b2",
+      "label": "Synthetic Data Generator"
+    },
+    {
+      "detail": "Validates and integrates data from both sources, ensuring consistency, diversity, and quality.",
+      "id": "b3",
+      "label": "Validation and Integration Module"
+    },
+    {
+      "detail": "Continuously refines the dataset based on performance metrics and user feedback.",
+      "id": "b4",
+      "label": "Feedback Loop"
+    }
+  ],
+  "flows": [
+    {
+      "from": "b1",
+      "label": "1. Collect and Filter Data",
+      "to": "b3"
+    },
+    {
+      "from": "b2",
+      "label": "2. Generate Synthetic Data",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "label": "3. Validate and Integrate",
+      "to": "b4"
+    },
+    {
+      "from": "b4",
+      "label": "4. Provide Feedback for Improvement",
+      "to": "b1"
+    },
+    {
+      "from": "b4",
+      "label": "5. Enhance Synthetic Generation",
+      "to": "b2"
+    }
+  ],
+  "subtitle": "Hybrid Data Pipeline with Continuous Feedback",
+  "title": "Instruction Dataset Builder"
+}

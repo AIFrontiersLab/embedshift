@@ -1,0 +1,8 @@
+{
+  "concept_id": 15,
+  "concept_name": "Instruction Dataset Builder",
+  "disagreements": [],
+  "evidence": [],
+  "notes": "Implementation only. Describe proposed tests and design choices. No external findings.",
+  "scope": "implementation"
+}

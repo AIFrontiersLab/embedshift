@@ -1,0 +1,23 @@
+flowchart LR
+  b1["Crowdsourcing Platform"]
+  b2["Synthetic Data Generator"]
+  b3["Validation and Integration Module"]
+  b4["Feedback Loop"]
+  b1 -->|1. Collect and Filter Data| b3
+  b2 -->|2. Generate Synthetic Data| b3
+  b3 -->|3. Validate and Integrate| b4
+  b4 -->|4. Provide Feedback for Improvement| b1
+  b4 -->|5. Enhance Synthetic Generation| b2
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_b1["Crowdsourcing Platform"]
+    h_b2["Synthetic Data Generator"]
+    h_b3["Validation and Integration Module"]
+    h_b4["Feedback Loop"]
+    h_b1 --> h_b2
+    h_b2 --> h_b3
+    h_b3 --> h_b4
+  end
+  fail["Failure / abstain"]
+  h_b4 -.-> fail

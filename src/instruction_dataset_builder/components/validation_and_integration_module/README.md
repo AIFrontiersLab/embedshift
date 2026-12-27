@@ -1,0 +1,28 @@
+# Validation and Integration Module
+
+Validates and integrates data from both sources, ensuring consistency, diversity, and quality.
+
+| Property | Value |
+|---|---|
+| Stage name | `validation_and_integration_module` |
+| Role | `enrich` |
+| Interface | `process(ctx) -> None` |
+| Critical | No. A failure degrades the run and downstream fallback restores a safe ordering. |
+| Origin | architecture specification |
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `config.py` | Frozen configuration dataclass and defaults |
+| `service.py` | `ValidationAndIntegrationModuleService` (role strategy plus contract checks) and metric recording |
+| `validators.py` | Pre/post conditions (bounded input, no duplicate or unknown ids, ordering) |
+| `models.py` | Input snapshot and per-run report |
+| `errors.py` | Component error types (all `StageError` subclasses) |
+| `adapter.py` | Port protocol and the factory registered in the stage registry |
+
+## Behaviour
+
+Annotates candidates with structural features and collapses exact duplicates.
+
+See also [`docs/components/validation_and_integration_module.md`](../../../../docs/components/validation_and_integration_module.md).
